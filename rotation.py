@@ -47,10 +47,54 @@ plt.show()
 """
 # Above is a model of the vectors in python, plotted in the cartesian co-ordinate system. It can be used as a reference for future use.
 
+# Let's Get on with our function
 
+# we are going to define a function that will take a vector (pair of numbers) as our input, and apply Linear transformation to it, in the form of anti-clockwise rotation, and gives out a new vector. And the function must hold a clear documentation.
 
+def Rotation(vector,phi,Fig=True):
+	
+	origin=np.zeros((2,2))
+	
+	V=np.array([[vector[0]],[vector[1]]])
+	
+	cos=np.cos
+	sin=np.sin
+	#----------Let's define a transformation Matrix----------------------------
+	
+	T=np.array([[cos(phi),-sin(phi)],[sin(phi),cos(phi)]])
+	
+	k=T@V          # Transfromed V
+	T_V=k.T        # Transposing it for computation purpose
+	
+	#=========== let's Plot all of this=======================================
+	
+	#-----------initalizing things for plotting------------------------------
+	print(T_V.shape)
+	U=np.array([[vector[0],vector[1]],[T_V[0,0],T_V[0,1]]])
+	x=U[:,0]
+	y=U[:,1]
+	if Fig:
+		
+		fig=plt.figure(figsize=(12,12))
+		ax=fig.add_subplot(1,1,1)
+		ax.set_xlim(-(vector[0]+5),(vector[0]+5))
+		ax.set_ylim(-(vector[1]+5),(vector[1]+5))
+		ax.quiver(origin[:,0],origin[:,1],x,y,color=['r','b'],angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.6)
+		plt.show()
+		
+		
+	
+	
+	return T_V
+		
+	
 
+	
 
+vector=(1,2)
+
+x=Rotation(vector,np.pi/2,Fig=True)
+print(x)
 
 
 
