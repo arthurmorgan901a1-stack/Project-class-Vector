@@ -69,32 +69,53 @@ def Rotation(vector,phi,Fig=True):
 	#=========== let's Plot all of this=======================================
 	
 	#-----------initalizing things for plotting------------------------------
-	print(T_V.shape)
+	
 	U=np.array([[vector[0],vector[1]],[T_V[0,0],T_V[0,1]]])
 	x=U[:,0]
 	y=U[:,1]
+	
+	
 	if Fig:
 		
 		fig=plt.figure(figsize=(12,12))
 		ax=fig.add_subplot(1,1,1)
 		ax.set_xlim(-(vector[0]+5),(vector[0]+5))
 		ax.set_ylim(-(vector[1]+5),(vector[1]+5))
-		ax.quiver(origin[:,0],origin[:,1],x,y,color=['r','b'],angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.6)
+		ax.quiver(origin[:,0],origin[:,1],x,y,color=['r','b'],angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.75)
+		ax.scatter(x,y,color=['r','b'])
+		ax.text(U[0,0]+0.2,U[0,1],"({:.2f},{:.2f})".format(U[0,0],U[0,1]))
+		ax.text(U[1,0]+0.2,U[1,1],"({:.2f},{:.2f})".format(U[1,0],U[1,1]))
+		ax.axhline(0,color='gray',linestyle='--')
+		ax.axvline(0,color='gray',linestyle='--')
+		ax.scatter(0,0,color='black',s=50,label='Origin')
+		ax.set_xlabel(r'$x$',fontsize=20)
+		ax.set_ylabel(r'$y$',fontsize=20)
+		ax.set_title("Unitary Transformation of the vector {} by the Radians of {:.2f}".format((vector[0],vector[1]),phi))
+		ax.legend()
+		
+		
+		
+		
+		
+		
+	
+	else:
+	
+		print("To visualize the Transformation, use the Keyword argument Fig=True")
+	
+	
+	if Fig:
+	
 		plt.show()
-		
-		
-	
-	
+		plt.close()
 	return T_V
 		
 	
 
 	
 
-vector=(1,2)
 
-x=Rotation(vector,np.pi/2,Fig=True)
-print(x)
+
 
 
 
