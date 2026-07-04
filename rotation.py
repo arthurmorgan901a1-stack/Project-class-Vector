@@ -8,16 +8,18 @@ Purpose: The purpose of this program is, for Author atleast, to understand the k
 We will define a function, that takes input as vector and an angle in radians, by which the function rotates the given vector, and plots it.
 
 """
-
+import numpy as np
+import matplotlib.pyplot as plt
 # Let's Go step by step. Let's Learn to plot a Vector-----------------------------------
 
-"""
-This is just a trail code, means it will help us understand the basic working of the quiver of matplotlib
+
+# This is just a trail code, means it will help us understand the basic working of the quiver of matplotlib
+
 """
 # let's define a array of vectors
 
 X= np.array([[1,2],[3,7],[1,-1]])
-
+origin=np.zeros((3,2))
 # let's specify the x and y components
 
 x=X[:,0]
@@ -25,9 +27,48 @@ y=X[:,1]
 
 # let's plot them
 
-fig=plt.figure(figsize(12,12))
+fig=plt.figure(figsize=(12,12))
 ax=fig.add_subplot(1,1,1)
+ax.set_xlim(-10,10)
+ax.set_ylim(-10,10)
+ax.axhline(0,color='gray',linestyle='--')
+ax.axvline(0,color='gray',linestyle='--')
+ax.quiver(origin[:,0],origin[:,1],x,y,color=['r','b','g'],angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.6)
+ax.scatter(x,y,color=['r','b','g'])
+ax.text(X[0,0]+0.1,X[0,1]+0.1,"({},{})".format(X[0,0],X[0,1]))
+ax.text(X[1,0]+0.1,X[1,1]+0.1,"({},{})".format(X[1,0],X[1,1]))
+ax.text(X[2,0]+0.1,X[2,1]+0.1,"({},{})".format(X[2,0],X[2,1]))
+ax.scatter(0,0,color='black',s=50,label="Origin")
+ax.set_xlabel("x",fontsize=14)
+ax.set_ylabel("y",fontsize=14)
+
+ax.legend()
 plt.show()
+"""
+# Above is a model of the vectors in python, plotted in the cartesian co-ordinate system. It can be used as a reference for future use.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 		
