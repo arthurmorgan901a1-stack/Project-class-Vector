@@ -163,10 +163,10 @@ class Vector:
 		self.y_comp=y_comp*scale_factor
 		
 	
-	def Visualization(self):
+	def Visualize(self):
 		
-		self.x_comp=xcomp
-		self.y_comp=ycomp
+		xcomps=elf.x_comp
+		ycomp=self.y_comp
 		
 		fig=plt.figure(figsize=(12,12))
 		ax=fig.add_subplot(1,1,1)
@@ -188,7 +188,14 @@ class Vector:
 
 
 
+if __name__ == "__main__":
 
+
+	vector=Vector(0,0,1,1)
+	
+	print(vector)
+	print(type(vector))
+	vector.Visualize()
 
 
 
