@@ -121,27 +121,20 @@ class Vector:
 	
 	
 	
-	def __init__(self,start_x,start_y,x_comp,y_comp,):
+	def __init__(self,x_comp,y_comp):
 		
-		self.start_x=start_x
-		self.start_y=start_y
 		self.x_comp=x_comp
 		self.y_comp=y_comp
 		
 	
 	def __str__(self):
 		
-		return "a 2D vector, with x component {} units, y component {} units.".format(self.x_comp,self.y_comp)
+		return "a 2D vector, with x component {:.2f} units, y component {:.2f} units.".format(self.x_comp,self.y_comp)
 		
 	
-	def Translation(self,U,V):
+	
 		
-		self.start_x=start_x+U
-		self.start_y=start_y+V
-		self.x_comp=x_comp+U
-		self.y_comp=y_comp+V
-		
-	def Roatation(self,angle):
+	def rotation(self,angle):
 	
 		# Defining a Transformation matrix here
 		
@@ -149,34 +142,33 @@ class Vector:
 		sin=np.sin
 		X=np.array([[self.x_comp],[self.y_comp]])
 		Rotation_matrix= np.array([[cos(angle),-sin(angle)],[sin(angle),cos(angle)]])
-		
 		Rotated_matrix=Rotation_matrix@X
-		
-		return Rotated_matrix.T
-		
-	def Scaling(self,scale_factor):
+		self.x_comp=Rotated_matrix[0,0]
+		self.y_comp=Rotated_matrix[1,0]
 		
 		
-		self.start_x=start_x
-		self.start_y=start_y
-		self.x_comp=x_comp*scale_factor
-		self.y_comp=y_comp*scale_factor
+	def scaling(self,scale_factor):
+		
+		self.x_comp=self.x_comp*scale_factor
+		self.y_comp=self.y_comp*scale_factor
 		
 	
-	def Visualize(self):
+	def visualize(self,originx,originy):
 		
 		xcomp=self.x_comp
 		ycomp=self.y_comp
 		
 		fig=plt.figure(figsize=(12,12))
 		ax=fig.add_subplot(1,1,1)
-		ax.quiver(self.start_x,self.start_y,self.x_comp,self.y_comp,color='b',angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.75)
-		ax.scatter(self.start_x+self.x_comp,self.start_y+self.y_comp,color="b")
-		ax.text(self.start_x+self.x_comp+0.1,self.start_y+self.y_comp+0.1,"({})".format(self.x_comp,self.y_comp))
-		ax.set_title("Plot of Vector with x component {}, y component {}, represented as {}".format(xcomp,ycomp,(xcomp,ycomp)))
-		ax.scatter(self.start_x,self.start_y,color="balck",label="origin W.r.t the vector")
-		ax.axhline(self.start_x,color='gray',linestyle='--')
-		ax.axvline(self.start_y,color='gray',linestyle='--')
+		ax.quiver(originx,originy,self.x_comp,self.y_comp,color='b',angles='xy',scale_units='xy',scale=1,width=0.005,alpha=0.75)
+		ax.scatter(originx+self.x_comp,originy+self.y_comp,color="b")
+		ax.text(originx+self.x_comp+0.1,originy+self.y_comp+0.1,"({:.2f},{:.2f})".format(self.x_comp,self.y_comp))
+		ax.set_title("Plot of Vector with x component {:.2f}, y component {:.2f}, represented as ({:.2f},{:.2f})".format(xcomp,ycomp,xcomp,ycomp))
+		ax.scatter(originx,originy,color="black",label="Origin")
+		ax.set_xlim(-10,10)
+		ax.set_ylim(-10,10)
+		ax.axhline(originx,color='gray',linestyle='--')
+		ax.axvline(originy,color='gray',linestyle='--')
 		ax.set_xlabel(r'$x$',fontsize=20)
 		ax.set_ylabel(r'$y$',fontsize=20)
 		ax.legend()
@@ -184,22 +176,32 @@ class Vector:
 		plt.close()
 			
 			
+	def magnitude(self):
+		
+		x=self.x_comp
+		y=self.y_comp
+		
+		return np.sqrt((x)**2+(y)**2)
 
-
-
+	def dot(self,vector):
+	
+		return vector.x_comp*self.x_comp+vector.y_comp*self.y_comp
 
 if __name__ == "__main__":
 
 
-	vector=Vector(0,0,1,1)
+	vector=Vector(1,1)
 	
 	print(vector)
 	print(type(vector))
-	vector.Visualize()
+	#vector.Visualize()
+	#vector.Translation(2,2)
+	#vector.Visualize()
 
-
-
-
+	vector.rotation((np.pi)/2)
+	vector.visualize(0,0)
+	print(type(vector.magnitude()))
+	
 
 
 
