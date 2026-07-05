@@ -165,7 +165,7 @@ class Vector:
 	
 	def Visualize(self):
 		
-		xcomps=elf.x_comp
+		xcomps=self.x_comp
 		ycomp=self.y_comp
 		
 		fig=plt.figure(figsize=(12,12))
