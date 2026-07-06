@@ -1,6 +1,6 @@
 """
 Author: Suriyakarthikeyan S
-Program: keyf.py
+Program: Rotationf.py
 Purpose: The purpose of this program is, for Author atleast, to understand the keyword arguments in functions and python.
 """
 
@@ -10,6 +10,9 @@ We will define a function, that takes input as vector and an angle in radians, b
 """
 import numpy as np
 import matplotlib.pyplot as plt
+
+
+"""
 # Let's Go step by step. Let's Learn to plot a Vector-----------------------------------
 
 
@@ -45,13 +48,16 @@ ax.set_ylabel("y",fontsize=14)
 ax.legend()
 plt.show()
 """
+
 # Above is a model of the vectors in python, plotted in the cartesian co-ordinate system. It can be used as a reference for future use.
 
 # Let's Get on with our function
 
 # we are going to define a function that will take a vector (pair of numbers) as our input, and apply Linear transformation to it, in the form of anti-clockwise rotation, and gives out a new vector. And the function must hold a clear documentation.
 
-"""
+
+
+
 def Rotation(vector,phi,Fig=True):
 	
 	origin=np.zeros((2,2))
@@ -109,6 +115,7 @@ def Rotation(vector,phi,Fig=True):
 	
 		plt.show()
 		plt.close()
+	
 	return T_V
 		
 	

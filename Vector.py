@@ -59,7 +59,7 @@ class Vector:
 	
 	def __str__(self):
 		
-		return "a 2D vector, with x component {:.2f} units, y component {:.2f} units.".format(self.x_comp,self.y_comp)
+		return "({:.2f},{:.2f})".format(self.x_comp,self.y_comp)
 		
 	
 	
